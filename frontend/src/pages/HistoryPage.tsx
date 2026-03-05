@@ -55,7 +55,6 @@ const HistoryPage: React.FC = () => {
       try {
         const data = await fetchCategories();
         setCategories(data);
-        // console.log(category_list);
       } catch (error) {
         console.error("Error fetching categories:", error);
       }
