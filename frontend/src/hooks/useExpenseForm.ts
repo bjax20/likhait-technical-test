@@ -63,6 +63,7 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
     setIsSubmitting(true);
     try {
       await onSubmit(formData);
+      console.log("form contents:", formData);
       // Reset form on success
       setFormData({
         amount: "",

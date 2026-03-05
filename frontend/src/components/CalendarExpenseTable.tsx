@@ -14,6 +14,8 @@ import { deleteExpense, updateExpense } from "../services/api";
 interface CalendarExpenseTableProps {
   expenses: Expense[];
   onExpenseUpdated: () => void;
+  category_list: Array<{ id: number; name: string }>;
+  onCreateCategory: (name: string) => Promise<{ id: number; name: string }>;
 }
 
 const ITEMS_PER_PAGE = 10;
@@ -21,6 +23,8 @@ const ITEMS_PER_PAGE = 10;
 export function CalendarExpenseTable({
   expenses,
   onExpenseUpdated,
+  category_list,
+  onCreateCategory,
 }: CalendarExpenseTableProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
@@ -59,6 +63,7 @@ export function CalendarExpenseTable({
   const handleUpdate = async (data: ExpenseFormData) => {
     if (!editingExpense) return;
     try {
+      console.log("inside handupdate- data", data);
       await updateExpense(editingExpense.id, data);
       setIsEditModalOpen(false);
       setEditingExpense(null);
@@ -200,6 +205,8 @@ export function CalendarExpenseTable({
               setEditingExpense(null);
             }}
             submitLabel="Update Expense"
+            category_list={category_list}
+            onCreateCategory={onCreateCategory}
           />
         )}
       </Modal>
